@@ -1,26 +1,36 @@
 package fr.flotte.app;
 
+import fr.flotte.dao.ConnexionBDD;
+import fr.flotte.dao.InterventionDAO;
+import fr.flotte.dao.VehiculeDAO;
 import fr.flotte.metier.Intervention;
 import fr.flotte.metier.Utilitaire;
 import fr.flotte.metier.Vehicule;
 import fr.flotte.metier.Voiture;
 import fr.flotte.service.GestionFlotte;
 
+import java.sql.Connection;
+import java.sql.SQLException;
 import java.util.List;
 import java.util.Scanner;
 
 public class Main {
 
     public static void main(String[] args) {
-        Scanner scanner = new Scanner(System.in);
-        GestionFlotte flotte = new GestionFlotte();
-
-        flotte.ajouterVehicule(new Voiture("AB-123-CD", "Renault", "Clio", 45200, 5));
-        flotte.ajouterVehicule(new Voiture("EF-456-GH", "Peugeot", "308", 78900, 5));
-        flotte.ajouterVehicule(new Utilitaire("IJ-789-KL", "Citroën", "Jumpy", 120500, 1200));
-
         System.out.println("=== GESTION DE LA FLOTTE AUTOMOBILE ===");
 
+        // la connexion est ouverte au démarrage et fermée automatiquement à la fin
+        try (Connection connexion = ConnexionBDD.getConnexion()) {
+            GestionFlotte flotte = new GestionFlotte(new VehiculeDAO(connexion), new InterventionDAO(connexion));
+            lancerMenu(flotte);
+        } catch (SQLException e) {
+            System.out.println("Erreur de connexion à la base de données : " + e.getMessage());
+            System.out.println("Vérifiez que MariaDB est démarré et que le script bdd/flotte.sql a été lancé.");
+        }
+    }
+
+    private static void lancerMenu(GestionFlotte flotte) {
+        Scanner scanner = new Scanner(System.in);
         int choix;
         do {
             afficherMenu();
@@ -65,6 +75,8 @@ public class Main {
                 }
             } catch (IllegalArgumentException e) {
                 System.out.println("Erreur : " + e.getMessage());
+            } catch (SQLException e) {
+                System.out.println("Erreur base de données : " + e.getMessage());
             }
         } while (choix != 0);
 
@@ -86,7 +98,7 @@ public class Main {
         System.out.println("0. Quitter");
     }
 
-    private static void ajouterVehicule(Scanner scanner, GestionFlotte flotte) {
+    private static void ajouterVehicule(Scanner scanner, GestionFlotte flotte) throws SQLException {
         System.out.println("1. Voiture");
         System.out.println("2. Utilitaire");
         int type = lireEntier(scanner, "Type de véhicule : ");
@@ -140,7 +152,7 @@ public class Main {
         }
     }
 
-    private static void modifierVehicule(Scanner scanner, GestionFlotte flotte) {
+    private static void modifierVehicule(Scanner scanner, GestionFlotte flotte) throws SQLException {
         Vehicule vehicule = choisirVehicule(scanner, flotte);
         if (vehicule == null) {
             return;
@@ -151,7 +163,7 @@ public class Main {
         System.out.println("Véhicule modifié.");
     }
 
-    private static void supprimerVehicule(Scanner scanner, GestionFlotte flotte) {
+    private static void supprimerVehicule(Scanner scanner, GestionFlotte flotte) throws SQLException {
         Vehicule vehicule = choisirVehicule(scanner, flotte);
         if (vehicule == null) {
             return;
@@ -165,7 +177,7 @@ public class Main {
         }
     }
 
-    private static void changerEtat(Scanner scanner, GestionFlotte flotte) {
+    private static void changerEtat(Scanner scanner, GestionFlotte flotte) throws SQLException {
         Vehicule vehicule = choisirVehicule(scanner, flotte);
         if (vehicule == null) {
             return;
@@ -203,7 +215,7 @@ public class Main {
         System.out.println("Nouvel état : " + vehicule.getEtat());
     }
 
-    private static void enregistrerIntervention(Scanner scanner, GestionFlotte flotte) {
+    private static void enregistrerIntervention(Scanner scanner, GestionFlotte flotte) throws SQLException {
         Vehicule vehicule = choisirVehicule(scanner, flotte);
         if (vehicule == null) {
             return;
