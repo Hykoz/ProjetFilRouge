@@ -28,11 +28,21 @@ public class Intervention {
         this.kilometrage = kilometrage;
     }
 
-    private static boolean dateValide(String date) {
+    public static boolean dateValide(String date) {
         if (date == null || date.length() != 10) {
             return false;
         }
-        return date.charAt(2) == '/' && date.charAt(5) == '/';
+        if (date.charAt(2) != '/' || date.charAt(5) != '/') {
+            return false;
+        }
+        try {
+            int jour = Integer.parseInt(date.substring(0, 2));
+            int mois = Integer.parseInt(date.substring(3, 5));
+            Integer.parseInt(date.substring(6));
+            return jour >= 1 && jour <= 31 && mois >= 1 && mois <= 12;
+        } catch (NumberFormatException e) {
+            return false;
+        }
     }
 
     public void afficher() {

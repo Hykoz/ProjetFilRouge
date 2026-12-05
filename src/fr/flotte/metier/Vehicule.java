@@ -48,7 +48,7 @@ public abstract class Vehicule {
 
     public abstract double calculerCoutTrajet(double distance);
 
-    public void modifier(String marque, String modele) {
+    public final void modifier(String marque, String modele) {
         if (marque == null || marque.trim().isEmpty() || modele == null || modele.trim().isEmpty()) {
             throw new IllegalArgumentException("La marque et le modèle sont obligatoires.");
         }
