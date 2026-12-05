@@ -19,7 +19,6 @@ public class Main {
     public static void main(String[] args) {
         System.out.println("=== GESTION DE LA FLOTTE AUTOMOBILE ===");
 
-        // la connexion est ouverte au démarrage et fermée automatiquement à la fin
         try (Connection connexion = ConnexionBDD.getConnexion()) {
             GestionFlotte flotte = new GestionFlotte(new VehiculeDAO(connexion), new InterventionDAO(connexion));
             lancerMenu(flotte);
@@ -129,7 +128,8 @@ public class Main {
             vehicule = new Utilitaire(immatriculation, marque, modele, kilometrage, chargeMax);
         }
         flotte.ajouterVehicule(vehicule);
-        System.out.println("Véhicule ajouté.");
+        System.out.println("Véhicule ajouté :");
+        vehicule.afficherInformations();
     }
 
     private static void afficherVehicules(GestionFlotte flotte) {
@@ -157,8 +157,17 @@ public class Main {
         if (vehicule == null) {
             return;
         }
-        String marque = lireTexte(scanner, "Nouvelle marque (" + vehicule.getMarque() + ") : ");
-        String modele = lireTexte(scanner, "Nouveau modèle (" + vehicule.getModele() + ") : ");
+        System.out.println("(laisser vide pour garder la valeur actuelle)");
+        System.out.print("Marque (" + vehicule.getMarque() + ") : ");
+        String marque = scanner.nextLine().trim();
+        if (marque.isEmpty()) {
+            marque = vehicule.getMarque();
+        }
+        System.out.print("Modèle (" + vehicule.getModele() + ") : ");
+        String modele = scanner.nextLine().trim();
+        if (modele.isEmpty()) {
+            modele = vehicule.getModele();
+        }
         flotte.modifierVehicule(vehicule, marque, modele);
         System.out.println("Véhicule modifié.");
     }
@@ -286,7 +295,6 @@ public class Main {
         afficherCoutTrajet(vehicule, distance);
     }
 
-    // fonctionne pour une voiture comme pour un utilitaire (polymorphisme)
     private static void afficherCoutTrajet(Vehicule vehicule, double distance) {
         double cout = vehicule.calculerCoutTrajet(distance);
         System.out.printf("Coût estimé pour %.1f km : %.2f €%n", distance, cout);

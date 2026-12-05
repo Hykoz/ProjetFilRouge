@@ -37,7 +37,6 @@ public class InterventionDAO {
         return interventions;
     }
 
-    // l'intervention et le nouveau kilométrage du véhicule doivent être enregistrés ensemble
     public void ajouter(Intervention intervention, Vehicule vehicule) throws SQLException {
         String sqlIntervention = "INSERT INTO intervention (immatriculation, date_intervention, type_intervention, "
                 + "description, cout, kilometrage) VALUES (?, ?, ?, ?, ?, ?)";

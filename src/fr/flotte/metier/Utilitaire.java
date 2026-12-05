@@ -4,21 +4,10 @@ public class Utilitaire extends Vehicule {
 
     private static final double COUT_PAR_KM = 0.25;
 
-    // charge maximale en kg
-    private int chargeMax;
+    private int chargeMax; // en kg
 
     public Utilitaire(String immatriculation, String marque, String modele, int kilometrage, int chargeMax) {
         super(immatriculation, marque, modele, kilometrage);
-        setChargeMax(chargeMax);
-    }
-
-    public Utilitaire(String immatriculation, String marque, String modele, int kilometrage,
-                      String etat, String collaborateur, int chargeMax) {
-        super(immatriculation, marque, modele, kilometrage, etat, collaborateur);
-        setChargeMax(chargeMax);
-    }
-
-    private void setChargeMax(int chargeMax) {
         if (chargeMax <= 0) {
             throw new IllegalArgumentException("La charge maximale doit être positive.");
         }

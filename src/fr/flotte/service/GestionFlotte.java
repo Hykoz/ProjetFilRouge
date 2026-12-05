@@ -7,14 +7,12 @@ import fr.flotte.metier.Vehicule;
 
 import java.sql.SQLException;
 import java.util.ArrayList;
-import java.util.Collection;
 import java.util.List;
 import java.util.Map;
 import java.util.TreeMap;
 
 public class GestionFlotte {
 
-    // clé = immatriculation, TreeMap pour avoir les véhicules triés à l'affichage
     private Map<String, Vehicule> vehicules;
     private VehiculeDAO vehiculeDAO;
     private InterventionDAO interventionDAO;
@@ -26,7 +24,6 @@ public class GestionFlotte {
         chargerDonnees();
     }
 
-    // au démarrage on recrée les objets à partir de la base
     private void chargerDonnees() throws SQLException {
         for (Vehicule vehicule : vehiculeDAO.trouverTous()) {
             for (Intervention intervention : interventionDAO.trouverParVehicule(vehicule.getImmatriculation())) {
@@ -48,8 +45,8 @@ public class GestionFlotte {
         return vehicules.get(immatriculation.trim().toUpperCase());
     }
 
-    public Collection<Vehicule> getVehicules() {
-        return vehicules.values();
+    public List<Vehicule> getVehicules() {
+        return new ArrayList<>(vehicules.values());
     }
 
     public List<Vehicule> getVehiculesIndisponibles() {

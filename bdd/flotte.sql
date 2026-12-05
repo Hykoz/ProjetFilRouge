@@ -33,14 +33,17 @@ CREATE USER IF NOT EXISTS 'flotte_app'@'localhost' IDENTIFIED BY 'flotte2026';
 GRANT SELECT, INSERT, UPDATE, DELETE ON flotte.* TO 'flotte_app'@'localhost';
 
 -- jeu de données de départ
-INSERT INTO vehicule VALUES ('AB-123-CD', 'Voiture', 'Renault', 'Clio', 45200, 'Disponible', NULL, 5, NULL);
-INSERT INTO vehicule VALUES ('EF-456-GH', 'Voiture', 'Peugeot', '308', 78900, 'En mission', 'Sophie Martin', 5, NULL);
-INSERT INTO vehicule VALUES ('IJ-789-KL', 'Utilitaire', 'Citroën', 'Jumpy', 120500, 'En entretien', NULL, NULL, 1200);
-INSERT INTO vehicule VALUES ('MN-012-OP', 'Utilitaire', 'Renault', 'Master', 98000, 'Disponible', NULL, NULL, 1500);
+INSERT INTO vehicule VALUES ('FG-482-KT', 'Voiture', 'Renault', 'Clio', 45200, 'Disponible', NULL, 5, 0);
+INSERT INTO vehicule VALUES ('GM-107-RA', 'Voiture', 'Peugeot', '308', 78900, 'En mission', 'Thomas Leroy', 5, 0);
+INSERT INTO vehicule VALUES ('EZ-935-BH', 'Utilitaire', 'Citroën', 'Jumpy', 120500, 'En entretien', NULL, 0, 1200);
+INSERT INTO vehicule VALUES ('HC-261-PL', 'Utilitaire', 'Renault', 'Master', 98000, 'Disponible', NULL, 0, 1500);
+INSERT INTO vehicule VALUES ('DW-718-NS', 'Voiture', 'Dacia', 'Sandero', 132400, 'Hors service', NULL, 5, 0);
 
 INSERT INTO intervention (immatriculation, date_intervention, type_intervention, description, cout, kilometrage)
-VALUES ('AB-123-CD', '15/03/2026', 'Vidange', 'Vidange + filtre à huile', 89.90, 40100);
+VALUES ('FG-482-KT', '15/03/2026', 'Vidange', 'Vidange + filtre à huile', 89.90, 40100);
 INSERT INTO intervention (immatriculation, date_intervention, type_intervention, description, cout, kilometrage)
-VALUES ('AB-123-CD', '02/09/2026', 'Pneus', 'Remplacement des 2 pneus avant', 240.00, 45000);
+VALUES ('FG-482-KT', '02/09/2026', 'Pneus', '2 pneus avant changés', 240.00, 45000);
 INSERT INTO intervention (immatriculation, date_intervention, type_intervention, description, cout, kilometrage)
-VALUES ('IJ-789-KL', '20/11/2026', 'Révision', 'Révision des 120 000 km', 410.50, 120500);
+VALUES ('EZ-935-BH', '20/11/2026', 'Révision', 'Révision complète', 410.50, 120500);
+INSERT INTO intervention (immatriculation, date_intervention, type_intervention, description, cout, kilometrage)
+VALUES ('DW-718-NS', '28/11/2026', 'Diagnostic', 'Boîte de vitesses HS, devis en attente', 65.00, 132400);

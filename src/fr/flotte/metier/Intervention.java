@@ -46,7 +46,10 @@ public class Intervention {
     }
 
     public void afficher() {
-        System.out.printf("%s | %-20s | %8d km | %8.2f € | %s%n", date, type, kilometrage, cout, description);
+        System.out.println(date + " - " + type + " - " + kilometrage + " km - " + cout + " €");
+        if (description != null && !description.isEmpty()) {
+            System.out.println("   " + description);
+        }
     }
 
     public String getDate() {

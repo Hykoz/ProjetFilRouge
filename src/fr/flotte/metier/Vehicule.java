@@ -19,36 +19,50 @@ public abstract class Vehicule {
     private List<Intervention> interventions;
 
     public Vehicule(String immatriculation, String marque, String modele, int kilometrage) {
-        this(immatriculation, marque, modele, kilometrage, DISPONIBLE, null);
-    }
-
-    // utilisé pour recréer un véhicule à partir de la base
-    public Vehicule(String immatriculation, String marque, String modele, int kilometrage,
-                    String etat, String collaborateur) {
         if (!immatriculationValide(immatriculation)) {
             throw new IllegalArgumentException("L'immatriculation doit être au format AA-123-AA.");
+        }
+        if (marque == null || marque.trim().isEmpty() || modele == null || modele.trim().isEmpty()) {
+            throw new IllegalArgumentException("La marque et le modèle sont obligatoires.");
         }
         if (kilometrage < 0) {
             throw new IllegalArgumentException("Le kilométrage ne peut pas être négatif.");
         }
         this.immatriculation = immatriculation.toUpperCase();
+        this.marque = marque.trim();
+        this.modele = modele.trim();
         this.kilometrage = kilometrage;
-        this.etat = etat;
-        this.collaborateur = collaborateur;
+        this.etat = DISPONIBLE;
+        this.collaborateur = null;
         this.interventions = new ArrayList<>();
-        modifier(marque, modele);
     }
 
+    // 2 lettres, tiret, 3 chiffres, tiret, 2 lettres
     public static boolean immatriculationValide(String immatriculation) {
         if (immatriculation == null || immatriculation.length() != 9) {
             return false;
         }
-        return immatriculation.charAt(2) == '-' && immatriculation.charAt(6) == '-';
+        String immat = immatriculation.toUpperCase();
+        for (int i = 0; i < immat.length(); i++) {
+            char c = immat.charAt(i);
+            if (i == 2 || i == 6) {
+                if (c != '-') {
+                    return false;
+                }
+            } else if (i >= 3 && i <= 5) {
+                if (c < '0' || c > '9') {
+                    return false;
+                }
+            } else if (c < 'A' || c > 'Z') {
+                return false;
+            }
+        }
+        return true;
     }
 
     public abstract double calculerCoutTrajet(double distance);
 
-    public final void modifier(String marque, String modele) {
+    public void modifier(String marque, String modele) {
         if (marque == null || marque.trim().isEmpty() || modele == null || modele.trim().isEmpty()) {
             throw new IllegalArgumentException("La marque et le modèle sont obligatoires.");
         }

@@ -8,7 +8,6 @@ import java.sql.Connection;
 import java.sql.PreparedStatement;
 import java.sql.ResultSet;
 import java.sql.SQLException;
-import java.sql.Types;
 import java.util.ArrayList;
 import java.util.List;
 
@@ -30,16 +29,24 @@ public class VehiculeDAO {
                 String marque = rs.getString("marque");
                 String modele = rs.getString("modele");
                 int kilometrage = rs.getInt("kilometrage");
-                String etat = rs.getString("etat");
-                String collaborateur = rs.getString("collaborateur");
 
+                Vehicule vehicule;
                 if (rs.getString("type").equals("Voiture")) {
-                    vehicules.add(new Voiture(immatriculation, marque, modele, kilometrage,
-                            etat, collaborateur, rs.getInt("nb_places")));
+                    vehicule = new Voiture(immatriculation, marque, modele, kilometrage, rs.getInt("nb_places"));
                 } else {
-                    vehicules.add(new Utilitaire(immatriculation, marque, modele, kilometrage,
-                            etat, collaborateur, rs.getInt("charge_max")));
+                    vehicule = new Utilitaire(immatriculation, marque, modele, kilometrage, rs.getInt("charge_max"));
                 }
+
+                // on remet le vehicule dans l'etat enregistre en base
+                String etat = rs.getString("etat");
+                if (etat.equals(Vehicule.EN_MISSION)) {
+                    vehicule.partirEnMission(rs.getString("collaborateur"));
+                } else if (etat.equals(Vehicule.EN_ENTRETIEN)) {
+                    vehicule.mettreEnEntretien();
+                } else if (etat.equals(Vehicule.HORS_SERVICE)) {
+                    vehicule.mettreHorsService();
+                }
+                vehicules.add(vehicule);
             }
         }
         return vehicules;
@@ -58,11 +65,11 @@ public class VehiculeDAO {
                 Voiture voiture = (Voiture) vehicule;
                 ps.setString(2, "Voiture");
                 ps.setInt(7, voiture.getNbPlaces());
-                ps.setNull(8, Types.INTEGER);
+                ps.setInt(8, 0);
             } else {
                 Utilitaire utilitaire = (Utilitaire) vehicule;
                 ps.setString(2, "Utilitaire");
-                ps.setNull(7, Types.INTEGER);
+                ps.setInt(7, 0);
                 ps.setInt(8, utilitaire.getChargeMax());
             }
             ps.executeUpdate();
