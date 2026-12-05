@@ -201,6 +201,10 @@ public class Main {
 
         switch (choix) {
             case 1:
+                if (!vehicule.estDisponible()) {
+                    System.out.println("Le véhicule n'est pas disponible.");
+                    return;
+                }
                 String collaborateur = lireTexte(scanner, "Nom du collaborateur : ");
                 flotte.partirEnMission(vehicule, collaborateur);
                 break;
